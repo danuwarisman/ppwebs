@@ -10,6 +10,13 @@
 - Aplikasi: https://inventaris-fe-nonsens1.vercel.app
 - API: https://inventaris-be-nonsens1.vercel.app
 
+## Akun untuk mencoba
+
+- Email: demo.inventaris@ppwebs.test
+- Password: Inventaris14!
+
+Akun demo ini dibuat khusus untuk laporan. Data contohnya 2 kategori dan 4 produk, silakan login dan coba tambah atau ubah produk.
+
 ## Platform yang dipakai
 
 - Frontend: React dengan Vite, di-deploy ke Vercel (proyek inventaris-fe).
