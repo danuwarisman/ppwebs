@@ -8,7 +8,12 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.use(helmet());
-  app.enableCors({ origin: 'http://localhost:5173' });
+  // Domain frontend yang diizinkan, pisahkan dengan koma (mis. https://xxx.vercel.app)
+  const origins = (process.env.CORS_ORIGIN ?? 'http://localhost:5173')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+  app.enableCors({ origin: origins });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -18,6 +23,6 @@ async function bootstrap() {
   );
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  await app.listen(3002);
+  await app.listen(Number(process.env.PORT ?? 3002));
 }
 void bootstrap();
