@@ -43,6 +43,8 @@ function Inventory({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [newCategory, setNewCategory] = useState("");
   const [error, setError] = useState("");
+  const [aiText, setAiText] = useState("");
+  const [aiBusy, setAiBusy] = useState(false);
 
   async function loadCategories() {
     setCategories(await api.getCategories());
@@ -83,6 +85,21 @@ function Inventory({
       await Promise.all([loadProducts(), loadCategories()]);
     } catch (err) {
       setError(toMessage(err));
+    }
+  }
+
+  async function handleAiDraft() {
+    if (aiText.trim().length < 3) return;
+    setError("");
+    setAiBusy(true);
+    try {
+      const draft = await api.aiDraft(aiText.trim());
+      setForm({ ...form, ...draft });
+      setAiText("");
+    } catch (err) {
+      setError(toMessage(err));
+    } finally {
+      setAiBusy(false);
     }
   }
 
@@ -188,6 +205,29 @@ function Inventory({
 
       <section className="card">
         <h2>{editingId ? "Edit Produk" : "Tambah Produk"}</h2>
+        <div className="ai-draft">
+          <label>
+            Deskripsi bebas untuk AI
+            <textarea
+              rows={2}
+              placeholder="Contoh: Indomie goreng isi 40, harga 3500, stok 12, batas stok menipis 5"
+              value={aiText}
+              onChange={(e) => setAiText(e.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            onClick={handleAiDraft}
+            disabled={aiBusy || aiText.trim().length < 3}
+          >
+            {aiBusy ? "AI sedang menyusun draf..." : "Isi Draf dengan AI"}
+          </button>
+          <p className="muted">
+            Hasil AI hanya mengisi form sebagai draf. Periksa dan ubah bila
+            perlu, lalu tekan {editingId ? "Simpan Perubahan" : "Tambah Produk"}{" "}
+            — data baru tersimpan setelah kamu menekan tombol itu.
+          </p>
+        </div>
         <form className="grid" onSubmit={handleSubmit}>
           <label>
             Nama

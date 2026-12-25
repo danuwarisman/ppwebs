@@ -25,3 +25,6 @@ export interface ProductInput {
   minStock: number;
   categoryId: string;
 }
+
+// Hasil draf AI: semua field form kecuali kategori (dipilih manual oleh pengguna)
+export type ProductDraft = Omit<ProductInput, "categoryId">;

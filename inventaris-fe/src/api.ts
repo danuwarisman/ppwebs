@@ -1,4 +1,4 @@
-import type { Category, Product, ProductInput } from "./types";
+import type { Category, Product, ProductDraft, ProductInput } from "./types";
 import { clearSession, getToken, UNAUTHORIZED_EVENT } from "./auth";
 
 const BASE_URL = "http://localhost:3002";
@@ -94,4 +94,10 @@ export const api = {
     }),
   deleteProduct: (id: string) =>
     request<void>(`/products/${id}`, { method: "DELETE" }),
+
+  aiDraft: (text: string) =>
+    request<ProductDraft>("/ai/product-draft", {
+      method: "POST",
+      body: JSON.stringify({ text }),
+    }),
 };
