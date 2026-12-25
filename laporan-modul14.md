@@ -15,7 +15,7 @@
 - Email: demo.inventaris@ppwebs.test
 - Password: Inventaris14!
 
-Akun demo ini dibuat khusus untuk laporan. Data contohnya 2 kategori dan 4 produk, silakan login dan coba tambah atau ubah produk.
+Akun demo ini dibuat khusus untuk laporan. Data contohnya 3 kategori dan 7 produk, silakan login dan coba tambah atau ubah produk.
 
 ## Platform yang dipakai
 
@@ -44,5 +44,5 @@ Nilai rahasia tidak ditulis di sini dan tidak disimpan di repositori.
 
 - Halaman aplikasi merespons HTTP 200.
 - Endpoint API yang butuh login menolak tanpa token dengan HTTP 401, jadi API dan autentikasi aktif.
-- Aplikasi memakai data contoh: 2 kategori dan 4 produk.
+- Aplikasi memakai data contoh: 3 kategori dan 7 produk.
 - Build backend lokal dan 51 unit test lolos.
