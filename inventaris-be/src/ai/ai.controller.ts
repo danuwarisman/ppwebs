@@ -7,10 +7,11 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RateLimitGuard } from '../common/guards/rate-limit.guard.js';
 import { AiService } from './ai.service.js';
 import { AiDraftDto } from './dto/ai-draft.dto.js';
 
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RateLimitGuard)
 @Controller('ai')
 export class AiController {
   constructor(private readonly aiService: AiService) {}
